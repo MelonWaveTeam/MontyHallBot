@@ -32,15 +32,3 @@ def moanty_hall_strateg(num_itterations, chouse):
         a += 1
 
     return f"True: {countTrue}, False: {countFalse}, Win: {countTrue / num_itterations * 100}%"
-
-
-chouse = int(input("""
-in favor: 1
-against: 2
-"""))
-num_itterations = int(input("Enter the number of iterations (>10 000 000 please): "))
-
-if chouse == 1 or chouse == 2:
-    print(moanty_hall_strateg(num_itterations, chouse))
-else:
-    print("only 1 or 2, one more")

@@ -18,23 +18,28 @@ def sql_start():
     );''')
     base.commit()
 
+
 async def sql_add(state):
     async with state.proxy() as data:
-        cur.execute('INSERT INTO menu VALUES (?, ?, ?, ?, ?)', tuple(data.values()))
+        cur.execute('INSERT INTO list VALUES (?, ?, ?, ?, ?)', tuple(data.values()))
         base.commit()
 
-async def sql_show_user_result(state):
-    pass
+async def sql_show_all_result():
+    users_result = cur.execute('SELECT iterr_amount AS "Количество иттераций", vin AS "Процент победы", lose AS "Процент поражения" FROM list')
 
-async def sql_show_all_result(user_id, message: Message):
-    user = cur.execute(f'''SELECT iterr_amount AS "Количество иттераций", vin AS "Процент победы", lose AS "Процент поражения" 
+async def sql_show_user_result(user_id, message: Message):
+    user_result = cur.execute(f'''SELECT iterr_amount AS "Количество иттераций", vin AS "Процент победы", lose AS "Процент поражения" 
     FROM list
     WHERE user_id = {user_id};''')
-    if not user:
+    #bot.send_message(message.from_user.id, text="")
+    if not user_result:
         bot.send_message(message.from_user.id, text="Пусто")
 
-async def sql_show_full_db(state): #TODO admin only
-    cur.execute('SELECT * FROM list;')
+async def sql_show_full_db(message: Message): #TODO admin only
+    show_all_list = cur.execute('SELECT * FROM list;')
+    if not show_all_list:
+        bot.send_message(message.from_user.id, text="БД пуста")
+
 
 
 
