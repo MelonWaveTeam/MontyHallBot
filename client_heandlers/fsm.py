@@ -63,3 +63,11 @@ async def get_iterations(message: Message, state: FSMContext):
     await state.finish()
 
 
+@dp.message_handler(Command("cancel"), state="*")
+async def cancel_handler(message: Message, state: FSMContext):
+    current_state = await state.get_state()
+    if current_state is None:
+        return
+
+    await state.finish()
+    await message.answer("Выход из проверки.")

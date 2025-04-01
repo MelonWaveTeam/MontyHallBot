@@ -13,6 +13,7 @@ async def on_startup(_):
     print("successfully")
 
 from client_heandlers import fsm
+import client
 
 @dp.message_handler(commands=["showtest"])
 async def show_all_results(message: Message):
