@@ -44,6 +44,21 @@ async def why_are_they_wrong(message: Message):
     await bot.send_message(message.from_user.id, text=why_are_they_wrong_info)
     await message.delete()
 
+@dp.message_handler(lambda message: message.text=="Доп. материалы")
+async def additional_materials(message: Message):
+    await bot.send_message(message.from_user.id, text=additional_materials_info, reply_markup=client_keyboard.additional_materials_btn)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Смешные случаи")
+async def funny_moments(message: Message):
+    await bot.send_message(message.from_user.id, text=funny_momentsBTN_info, reply_markup=client_keyboard.funny_momants_btn)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Простые объяснения")
+async def simple_explanation(message: Message):
+    await bot.send_message(message.from_user.id, text=simple_explanation_info, reply_markup=client_keyboard.simple_explanation_btn)
+    await message.delete()
+
 @dp.message_handler(lambda message: message.text=="🔙Назад")
 async def exit_to_main_menu(message: Message):
     await bot.send_message(message.from_user.id, text="Переход в главное меню", reply_markup=client_keyboard.client_menu)

@@ -48,3 +48,7 @@ additional_materials
 simple_explanation_info = """
 simple_explanation
 """
+
+funny_momentsBTN_info = """
+funny_momentsBTN_info
+"""
