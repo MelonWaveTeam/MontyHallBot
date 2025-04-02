@@ -12,7 +12,7 @@ client_theory = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="Простые объяснения"), KeyboardButton(text="Почему это парадокс")],
     [KeyboardButton(text="Почему это важно"), KeyboardButton(text="Где приминяется")],
     [KeyboardButton(text="Почему люди ошибаются"), KeyboardButton(text="Доп. материалы")],
-    [KeyboardButton(text="Почему люди ошибаются"), KeyboardButton(text="🔙Назад")]
+    [KeyboardButton(text="Смешные случаи"), KeyboardButton(text="🔙Назад")]
 ])
 
 simple_explanations = ReplyKeyboardMarkup(keyboard=[

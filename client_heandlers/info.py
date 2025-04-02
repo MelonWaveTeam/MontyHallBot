@@ -25,3 +25,26 @@ mh_game_description = """
 Почему это работает?
 Изначально у игрока есть 1/3 шанса угадать правильную дверь и 2/3 шанса ошибиться. Когда ведущий открывает пустую дверь, оставшаяся закрытая дверь в 2/3 случаев оказывается выигрышной.
 """
+
+problem_statemen_info = """
+problem_statement
+"""
+why_paradox_info = """
+why_paradox
+"""
+why_important_info = """
+why_important
+"""
+where_applied_info = """
+where_applied
+"""
+why_are_they_wrong_info = """
+why_are_they_wrong
+"""
+additional_materials_info = """
+additional_materials
+"""
+
+simple_explanation_info = """
+simple_explanation
+"""
