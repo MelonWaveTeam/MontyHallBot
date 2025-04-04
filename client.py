@@ -5,7 +5,7 @@ from create_bot import bot, dp
 from client_heandlers import client_keyboard
 
 
-@dp.message_handler(lambda message: message.text=="Теория")
+@dp.message_handler(lambda message: message.text in ("Теория", "🔙 Назад"))
 async def teory_client(message: Message):
     await bot.send_message(message.from_user.id, text="Теория", reply_markup=client_heandlers.client_keyboard.client_theory)
     await message.delete()
@@ -59,7 +59,57 @@ async def simple_explanation(message: Message):
     await bot.send_message(message.from_user.id, text="Простые объяснения", reply_markup=client_keyboard.simple_explanation_btn)
     await message.delete()
 
+@dp.message_handler(lambda message: message.text=="Простое объяснение 1")
+async def simple_explanation_1(message: Message):
+    await bot.send_message(message.from_user.id, text=simple_explanation_info1)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Простое объяснение 2")
+async def simple_explanation_2(message: Message):
+    await bot.send_message(message.from_user.id, text=simple_explanation_info2)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Простое объяснение 3")
+async def simple_explanation_3(message: Message):
+    chat_id = message.chat.id
+    with open("photo/mh_table.png", "rb") as photo:
+        await bot.send_photo(chat_id, photo=photo)
+    await bot.send_message(message.from_user.id, text=simple_explanation_info3)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Тысячи писем")
+async def funny_moments1(message: Message):
+    await bot.send_message(message.from_user.id, text=funny_momentsBTN_info1)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Монти не понял")
+async def funny_moments2(message: Message):
+    await bot.send_message(message.from_user.id, text=funny_momentsBTN_info2)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Студент математического факультета")
+async def funny_moments3(message: Message):
+    await bot.send_message(message.from_user.id, text=funny_momentsBTN_info3)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Один айтишник написал скрипт")
+async def funny_moments4(message: Message):
+    await bot.send_message(message.from_user.id, text=funny_momentsBTN_info4)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Девочка в начальной школе")
+async def funny_moments5(message: Message):
+    await bot.send_message(message.from_user.id, text=funny_momentsBTN_info5)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Холл как метафора")
+async def funny_moments6(message: Message):
+    await bot.send_message(message.from_user.id, text=funny_momentsBTN_info6)
+    await message.delete()
+
 @dp.message_handler(lambda message: message.text=="🔙Назад")
 async def exit_to_main_menu(message: Message):
     await bot.send_message(message.from_user.id, text="Переход в главное меню", reply_markup=client_keyboard.client_menu)
     await message.delete()
+
+

@@ -19,23 +19,25 @@ client_theory = ReplyKeyboardMarkup(keyboard=[
 simple_explanations = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="Объяснение 1")],
     [KeyboardButton(text="Объяснение 2")],
-    [KeyboardButton(text="Объяснение 3")]
+    [KeyboardButton(text="Объяснение 3")],
+    [KeyboardButton(text="🔙 Назад")]
 ])
 
 passe = ""
 
 funny_momants_btn = ReplyKeyboardMarkup(keyboard=[
-    [KeyboardButton(text=passe), KeyboardButton(text=passe)],
-    [KeyboardButton(text=passe), KeyboardButton(text=passe)],
-    [KeyboardButton(text=passe), KeyboardButton(text=passe)],
-
+    [KeyboardButton(text="Тысячи писем"), KeyboardButton(text="Монти не понял")],
+    [KeyboardButton(text="Студент математического факультета"), KeyboardButton(text="Один айтишник написал скрипт")],
+    [KeyboardButton(text="Девочка в начальной школе"), KeyboardButton(text="Холл как метафора")],
+    [KeyboardButton(text="🔙 Назад")]
 ])
 
 
 simple_explanation_btn = ReplyKeyboardMarkup(keyboard=[
-    [KeyboardButton(text=passe)],
-    [KeyboardButton(text=passe)],
-    [KeyboardButton(text=passe)]
+    [KeyboardButton(text="Простое объяснение 1")],
+    [KeyboardButton(text="Простое объяснение 2")],
+    [KeyboardButton(text="Простое объяснение 3")],
+    [KeyboardButton(text="🔙 Назад")]
 ])
 
 

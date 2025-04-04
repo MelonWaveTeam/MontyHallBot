@@ -23,7 +23,7 @@ async def show_all_results(message: Message):
 @dp.message_handler(commands=["start"])
 async def start(message: Message) -> None:
     await bot.send_message(message.from_user.id, text=info.textProba, reply_markup=client_menu)
-    message.delete()
+    await message.delete()
 
 
 
