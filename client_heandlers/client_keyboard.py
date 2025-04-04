@@ -1,11 +1,10 @@
 from aiogram.types import KeyboardButton, ReplyKeyboardMarkup
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-story = ""
 
 client_menu = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="Проверка на практике"), KeyboardButton(text="История Проверок")],
-    [KeyboardButton(text="READ.ME"), KeyboardButton(text="Теория")],
+    [KeyboardButton(text="Игра"), KeyboardButton(text="Теория")],
 ])
 
 client_theory = ReplyKeyboardMarkup(keyboard=[
@@ -23,15 +22,12 @@ simple_explanations = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="🔙 Назад")]
 ])
 
-passe = ""
-
 funny_momants_btn = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="Тысячи писем"), KeyboardButton(text="Монти не понял")],
     [KeyboardButton(text="Студент математического факультета"), KeyboardButton(text="Один айтишник написал скрипт")],
     [KeyboardButton(text="Девочка в начальной школе"), KeyboardButton(text="Холл как метафора")],
     [KeyboardButton(text="🔙 Назад")]
 ])
-
 
 simple_explanation_btn = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="Простое объяснение 1")],
@@ -40,11 +36,16 @@ simple_explanation_btn = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text="🔙 Назад")]
 ])
 
-
 additional_materials_btn = InlineKeyboardMarkup(inline_keyboard=[
-    [InlineKeyboardButton(text=passe, url=''), InlineKeyboardButton(text=passe, url='')],
-    [InlineKeyboardButton(text=passe, url=''), InlineKeyboardButton(text=passe, url='')],
-    [InlineKeyboardButton(text=passe, url=''), InlineKeyboardButton(text=passe, url='')],
-    [InlineKeyboardButton(text=passe, url=''), InlineKeyboardButton(text=passe, url='')],
-    [InlineKeyboardButton(text=passe, url=''), InlineKeyboardButton(text=passe, url='')]
+    [InlineKeyboardButton(text="Логика", url='https://youtu.be/U6Gc1IIa5GM?si=gDiYcdmm2A89MUMT'), InlineKeyboardButton(text="21", url='https://youtu.be/xgENddTR_5s?si=xRH9FwpmDjd9HMcE')],
+    [InlineKeyboardButton(text="Разрушители Легенд", url='https://youtu.be/8IUGY6T0x_c?si=lJKRL4Zeu3meOfcd'), InlineKeyboardButton(text="Вики", url='https://ru.m.wikipedia.org/wiki/Парадокс_Монти_Холла')],
+    [InlineKeyboardButton(text="Пикабу", url='https://pikabu.ru/story/paradoks_monti_kholla_1169636'), InlineKeyboardButton(text="Мальчик какой-то", url='https://youtu.be/Ecz3mbJrNuE?si=bXuN4xbCZ_TDl_7z')]
 ])
+
+sql_client_bt = ReplyKeyboardMarkup(keyboard=[
+    [KeyboardButton(text="Посмотреть свои результаты")],
+    [KeyboardButton(text="Посмотреть все результаты")],
+    [KeyboardButton(text="🔙Назад")]
+])
+
+

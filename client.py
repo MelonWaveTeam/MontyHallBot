@@ -3,13 +3,35 @@ from client_heandlers.info import *
 import client_heandlers.client_keyboard
 from create_bot import bot, dp
 from client_heandlers import client_keyboard
+import sqldb
 
+
+
+#========= sql client ==========
+@dp.message_handler(lambda message: message.text=="История Проверок")
+async def history_client(message: Message):
+    await bot.send_message(message.from_user.id, text="История Проверок", reply_markup=client_keyboard.sql_client_bt)
+    await message.delete()
+@dp.message_handler(lambda message: message.text=="Посмотреть все результаты")
+async def show_all_results(message: Message):
+    await sqldb.sql_show_all_result(message)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Посмотреть свои результаты")
+async def show_user_results(message: Message):
+    await sqldb.sql_show_user_result(user_id=message.from_user.id, message=message)
+    await message.delete()
+
+#======= theory ======
+@dp.message_handler(commands=['show_id']) #TODO для получении админки запустите бота, введмте команду /show_id и вставьтее ее в create_bot.admin_list
+async def teory_client(message: Message):
+    await bot.send_message(message.from_user.id, text=message.from_user.id)
+    await message.delete()
 
 @dp.message_handler(lambda message: message.text in ("Теория", "🔙 Назад"))
 async def teory_client(message: Message):
-    await bot.send_message(message.from_user.id, text="Теория", reply_markup=client_heandlers.client_keyboard.client_theory)
+    await bot.send_message(message.from_user.id, text="Теория", reply_markup=client_keyboard.client_theory)
     await message.delete()
-
 
 @dp.message_handler(lambda message: message.text=="Кто такой Монти Холл")
 async def who_is_monty(message: Message):

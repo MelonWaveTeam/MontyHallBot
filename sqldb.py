@@ -24,21 +24,37 @@ async def sql_add(state):
         cur.execute('INSERT INTO list VALUES (?, ?, ?, ?, ?)', tuple(data.values()))
         base.commit()
 
-async def sql_show_all_result():
-    users_result = cur.execute('SELECT iterr_amount AS "Количество иттераций", vin AS "Процент победы", lose AS "Процент поражения" FROM list')
+async def sql_show_all_result(message: Message):
+    users_result = cur.execute('SELECT iterr_amount, vin, lose FROM list').fetchall()
+    if users_result:
+        text = "\n".join([f"Итераций: {row[0]}, Побед: {row[1]}%, Поражений: {row[2]}%" for row in users_result])
+    else:
+        text = "База данных пуста."
+    await bot.send_message(message.from_user.id, text)
 
 async def sql_show_user_result(user_id, message: Message):
-    user_result = cur.execute(f'''SELECT iterr_amount AS "Количество иттераций", vin AS "Процент победы", lose AS "Процент поражения" 
-    FROM list
-    WHERE user_id = {user_id};''')
-    #bot.send_message(message.from_user.id, text="")
-    if not user_result:
-        bot.send_message(message.from_user.id, text="Пусто")
+    user_result = cur.execute('''SELECT iterr_amount, vin, lose 
+                                 FROM list 
+                                 WHERE user_id = ?''', (user_id,)).fetchone()
+    if user_result:
+        text = (f"Ваши результаты:\n"
+                f"Итераций: {user_result[0]}\n"
+                f"Процент побед: {user_result[1]}%\n"
+                f"Процент поражений: {user_result[2]}%")
+    else:
+        text = "Результатов не найдено."
+    await bot.send_message(message.from_user.id, text)
 
 async def sql_show_full_db(message: Message): #TODO admin only
-    show_all_list = cur.execute('SELECT * FROM list;')
-    if not show_all_list:
-        bot.send_message(message.from_user.id, text="БД пуста")
+    show_all_list = cur.execute('SELECT * FROM list').fetchall()
+    if show_all_list:
+        text = "\n\n".join([
+            f"ID: {row[0]}\nUser ID: {row[1]}\nИтераций: {row[2]}\nПобед: {row[3]}%\nПоражений: {row[4]}%"
+            for row in show_all_list
+        ])
+    else:
+        text = "База данных пуста."
+    await bot.send_message(message.from_user.id, text)
 
 
 
