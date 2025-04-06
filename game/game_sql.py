@@ -1,10 +1,7 @@
 import sqlite3 as sq
-from create_bot import dp, bot
+from create_bot import bot
 from aiogram.types import Message
-"""
-game_id    user_id    win_door    pleyer_choice    open_door    final_choice    win_lose
-1          839494     1           2                3            1               Win
-"""
+
 
 def sql_game_start():
     global game_base, game_cur
@@ -77,7 +74,6 @@ def sql_insert_game_result(user_id, game_state: dict, win: bool):
         )
     )
     game_base.commit()
-
 
 def clear_table_game():
     game_cur.execute('DELETE FROM game')

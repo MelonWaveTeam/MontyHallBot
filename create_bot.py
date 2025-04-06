@@ -3,7 +3,6 @@ from aiogram.bot import Bot
 from aiogram.contrib.fsm_storage.memory import MemoryStorage
 
 
-
 storage = MemoryStorage()
 TOKEN = "7599674869:AAF6NNqaOHEXJae5xZyzZFr8bsdLye_xiSU"
 bot = Bot(TOKEN)

@@ -1,10 +1,10 @@
 import random
 
+
 def moanty_hall_strateg(num_itterations, chouse):
     countFalse = 0
     countTrue = 0
     a = 0
-
     while a != num_itterations:
         doorTrue = random.randint(1, 3)
         doorChouse = random.randint(1, 3)
@@ -15,7 +15,6 @@ def moanty_hall_strateg(num_itterations, chouse):
             doorOut.remove(doorChouse)
         else:
             doorOut.remove(doorTrue)
-
         doorOut = doorOut[0]
         allDoors = [1, 2, 3]
         allDoors.remove(doorOut)

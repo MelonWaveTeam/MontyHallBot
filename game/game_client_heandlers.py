@@ -44,7 +44,6 @@ async def process_door_choice(message: Message, state: FSMContext):
     await bot.send_photo(message.chat.id, photo, caption=caption, reply_markup=game_change_door_btn)
     await GameFSM.waiting_for_switch.set()
 
-
 @dp.message_handler(lambda m: m.text in ["Да", "Нет"], state=GameFSM.waiting_for_switch)
 async def process_switch(message: Message, state: FSMContext):
     switch = message.text == "Да"

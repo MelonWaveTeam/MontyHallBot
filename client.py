@@ -1,12 +1,15 @@
 from aiogram.types import Message
 from client_heandlers.info import *
-import client_heandlers.client_keyboard
 from create_bot import bot, dp
 from client_heandlers import client_keyboard
 import sqldb
 import game.game_sql as game_sql
 
 
+@dp.message_handler(commands=["start"])
+async def start(message: Message) -> None:
+    await bot.send_message(message.from_user.id, text=start_text, reply_markup=client_keyboard.client_menu)
+    await message.delete()
 
 #========= sql client ==========
 @dp.message_handler(lambda message: message.text=="История Проверок")

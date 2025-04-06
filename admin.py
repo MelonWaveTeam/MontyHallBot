@@ -5,12 +5,11 @@ from client_heandlers.client_keyboard import client_menu
 from game import game_sql
 
 
-
 admin_menu = ReplyKeyboardMarkup(keyboard=[
     [KeyboardButton(text='Вывести БД игры')],
     [KeyboardButton(text='Вывести БД итераций')],
-    [KeyboardButton(text='🔙Назад в клиентскую часть')],
-    [KeyboardButton(text='Удалить БД')]
+    [KeyboardButton(text='Удалить БД')],
+    [KeyboardButton(text='🔙Назад в клиентскую часть')]
 ])
 
 delete_db_btn = ReplyKeyboardMarkup(keyboard=[

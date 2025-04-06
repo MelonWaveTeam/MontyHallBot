@@ -1,5 +1,5 @@
 import sqlite3 as sq
-from create_bot import dp, bot
+from create_bot import bot
 from aiogram.types import Message
 
 
@@ -17,7 +17,6 @@ def sql_start():
     lose VARCHAR(5)
     );''')
     base.commit()
-
 
 async def sql_add(state):
     async with state.proxy() as data:
@@ -60,7 +59,3 @@ async def sql_show_full_db(message: Message): #TODO admin only
 def clear_table():
     cur.execute('DELETE FROM list')
     base.commit()
-
-
-
-

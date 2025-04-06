@@ -13,12 +13,10 @@ class MHState(StatesGroup):
     choose_strategy = State()
     enter_iterations = State()
 
-
 @dp.message_handler(Text(equals="Проверка на практике"))
 async def start_simulation(message: Message):
     await message.answer("Выберите стратегию:\n1 — сменить дверь\n2 — остаться при своём выборе")
     await MHState.choose_strategy.set()
-
 
 @dp.message_handler(state=MHState.choose_strategy)
 async def get_strategy(message: Message, state: FSMContext):
@@ -27,7 +25,6 @@ async def get_strategy(message: Message, state: FSMContext):
     await state.update_data(strategy=int(message.text))
     await message.answer("Введите количество итераций (например: 1000), чем больше число тем дольше ждать, для выхода воспользуйтесь коммандой /cancel")
     await MHState.enter_iterations.set()
-
 
 @dp.message_handler(state=MHState.enter_iterations)
 async def get_iterations(message: Message, state: FSMContext):
@@ -40,7 +37,6 @@ async def get_iterations(message: Message, state: FSMContext):
 
     result = moanty_hall_strateg(iterations, strategy)
     await message.answer(f"Результат:\n{result}")
-
 
     true_part = result.split("True: ")[1].split(",")[0]
     false_part = result.split("False: ")[1].split(",")[0]
@@ -61,7 +57,6 @@ async def get_iterations(message: Message, state: FSMContext):
 
     await db.sql_add(state)
     await state.finish()
-
 
 @dp.message_handler(Command("cancel"), state="*")
 async def cancel_handler(message: Message, state: FSMContext):
