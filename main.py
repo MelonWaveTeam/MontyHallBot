@@ -4,10 +4,12 @@ from create_bot import dp, bot
 from aiogram.types import Message
 import sqldb as db
 from client_heandlers.client_keyboard import client_menu
+from game import game_sql
 #TODO ссылка на бот: https://t.me/MontyHallExplainer_bot
 
 async def on_startup(_):
     db.sql_start()
+    game_sql.sql_game_start()
     print("successfully")
 
 from client_heandlers import fsm

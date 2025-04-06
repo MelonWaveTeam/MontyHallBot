@@ -4,6 +4,7 @@ import client_heandlers.client_keyboard
 from create_bot import bot, dp
 from client_heandlers import client_keyboard
 import sqldb
+import game.game_sql as game_sql
 
 
 
@@ -12,12 +13,22 @@ import sqldb
 async def history_client(message: Message):
     await bot.send_message(message.from_user.id, text="История Проверок", reply_markup=client_keyboard.sql_client_bt)
     await message.delete()
-@dp.message_handler(lambda message: message.text=="Посмотреть все результаты")
+
+@dp.message_handler(lambda message: message.text=="Посмотреть все результаты игры")
+async def show_all_results_game(message: Message):
+    await game_sql.sql_show_all_result_game(message)
+    await message.delete()
+
+@dp.message_handler(lambda message: message.text=="Посмотреть свои результаты игры")
+async def show_user_results_game(message: Message):
+    await game_sql.sql_show_user_result_game(user_id=message.from_user.id, message=message)
+    await message.delete()
+@dp.message_handler(lambda message: message.text=="Посмотреть все результаты итераций")
 async def show_all_results(message: Message):
     await sqldb.sql_show_all_result(message)
     await message.delete()
 
-@dp.message_handler(lambda message: message.text=="Посмотреть свои результаты")
+@dp.message_handler(lambda message: message.text=="Посмотреть свои результаты итераций")
 async def show_user_results(message: Message):
     await sqldb.sql_show_user_result(user_id=message.from_user.id, message=message)
     await message.delete()

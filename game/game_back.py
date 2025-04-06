@@ -1,5 +1,6 @@
 import random
 
+
 def start_game():
     win_door = random.randint(1, 3)
     return {

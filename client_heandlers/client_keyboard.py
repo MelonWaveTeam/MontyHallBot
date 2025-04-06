@@ -43,8 +43,10 @@ additional_materials_btn = InlineKeyboardMarkup(inline_keyboard=[
 ])
 
 sql_client_bt = ReplyKeyboardMarkup(keyboard=[
-    [KeyboardButton(text="Посмотреть свои результаты")],
-    [KeyboardButton(text="Посмотреть все результаты")],
+    [KeyboardButton(text="Посмотреть свои результаты игры")],
+    [KeyboardButton(text="Посмотреть все результаты игры")],
+    [KeyboardButton(text="Посмотреть свои результаты итераций")],
+    [KeyboardButton(text="Посмотреть все результаты итераций")],
     [KeyboardButton(text="🔙Назад")]
 ])
 

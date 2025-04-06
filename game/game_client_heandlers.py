@@ -4,6 +4,8 @@ from aiogram.types import Message, InputFile
 from aiogram.dispatcher import FSMContext
 from .game_keyboard import *
 from .game_fsm import GameFSM
+from game import game_sql
+
 
 @dp.message_handler(lambda message: message.text == "Игра")
 async def start_game_keyboard(message: Message):
@@ -42,6 +44,7 @@ async def process_door_choice(message: Message, state: FSMContext):
     await bot.send_photo(message.chat.id, photo, caption=caption, reply_markup=game_change_door_btn)
     await GameFSM.waiting_for_switch.set()
 
+
 @dp.message_handler(lambda m: m.text in ["Да", "Нет"], state=GameFSM.waiting_for_switch)
 async def process_switch(message: Message, state: FSMContext):
     switch = message.text == "Да"
@@ -50,28 +53,21 @@ async def process_switch(message: Message, state: FSMContext):
     result = check_result(game)
 
     doors = [0, 0, 0]
-
     doors[game['open_door'] - 1] = 1
+    doors[game['final_choice'] - 1] = 2 if result else 1
 
-    if game['final_choice'] == game['win_door']:
-        doors[game['final_choice'] - 1] = 2
-    else:
-        doors[game['final_choice'] - 1] = 1
-
-    img = f"game/photo/koza({doors[0]}{doors[1]}{doors[2]}).png"
-
+    img_name = f"game/photo/koza({doors[0]}{doors[1]}{doors[2]}).png"
     try:
-        photo = InputFile(img)
+        photo = InputFile(img_name)
     except FileNotFoundError:
-        await message.answer("Картинка не найдена: " + img)
+        await message.answer("Картинка не найдена: " + img_name)
         await state.finish()
         return
 
-    if result:
-        result_text = "Вы выиграли приз!"
-    else:
-        result_text = f"Увы, приз был за дверью {game['win_door']}."
-
+    result_text = "Поздравляю! Вы выиграли приз!" if result else f"Увы, приз был за дверью {game['win_door']}."
     caption = f"Вы выбрали дверь {game['final_choice']}.\n{result_text}"
     await bot.send_photo(message.chat.id, photo, caption=caption, reply_markup=game_start_btn)
+
+    game_sql.sql_insert_game_result(message.from_user.id, game, result)
+
     await state.finish()

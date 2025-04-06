@@ -6,13 +6,13 @@ game_id    user_id    win_door    pleyer_choice    open_door    final_choice    
 1          839494     1           2                3            1               Win
 """
 
-def sql_start():
-    global base, cur
-    base = sq.connect('game.db')
-    cur = base.cursor()
-    if base:
+def sql_game_start():
+    global game_base, game_cur
+    game_base = sq.connect('game.db')
+    game_cur = game_base.cursor()
+    if game_base:
         print('Data base connect success')
-    base.execute('''CREATE TABLE IF NOT EXISTS game(
+    game_base.execute('''CREATE TABLE IF NOT EXISTS game(
   	game_id INTEGER PRIMARY KEY,
     user_id INT, 
     win_door INT, 
@@ -21,24 +21,23 @@ def sql_start():
     final_choice INT,
     win_lose TEXT
     );''')
-    base.commit()
+    game_base.commit()
 
-
-async def sql_add(state):
+async def sql_game_add(state):
     async with state.proxy() as data:
-        cur.execute('INSERT INTO game VALUES (?, ?, ?, ?, ?, ?, ?)', tuple(data.values()))
-        base.commit()
+        game_cur.execute('INSERT INTO game VALUES (?, ?, ?, ?, ?, ?, ?)', tuple(data.values()))
+        game_base.commit()
 
-async def sql_show_all_result(message: Message):
-    users_result = cur.execute('SELECT win_door, player_choice, open_door, final_choice, win_lose FROM game').fetchall()
+async def sql_show_all_result_game(message: Message):
+    users_result = game_cur.execute('SELECT win_door, player_choice, open_door, final_choice, win_lose FROM game').fetchall()
     if users_result:
         text = "\n".join([f"Выигрышная дверь: {row[0]}\nВыбор игрока: {row[1]}\nОткрыли дверь: {row[2]}\nФинальный выбор: {row[3]}\n{row[4]}" for row in users_result])
     else:
         text = "База данных пуста."
     await bot.send_message(message.from_user.id, text)
 
-async def sql_show_user_result(user_id, message: Message):
-    user_result = cur.execute('''SELECT win_door, player_choice, open_door, final_choice, win_lose 
+async def sql_show_user_result_game(user_id, message: Message):
+    user_result = game_cur.execute('''SELECT win_door, player_choice, open_door, final_choice, win_lose 
                                  FROM game 
                                  WHERE user_id = ?''', (user_id,)).fetchone()
     if user_result:
@@ -52,8 +51,8 @@ async def sql_show_user_result(user_id, message: Message):
         text = "Результатов не найдено."
     await bot.send_message(message.from_user.id, text)
 
-async def sql_show_full_db(message: Message): #TODO admin only
-    show_all_list = cur.execute('SELECT * FROM game').fetchall()
+async def sql_show_full_game_db(message: Message): #TODO admin only
+    show_all_list = game_cur.execute('SELECT * FROM game').fetchall()
     if show_all_list:
         text = "\n\n".join([
             f"""ID: {row[0]}\nUser ID: {row[1]}\n
@@ -63,6 +62,21 @@ async def sql_show_full_db(message: Message): #TODO admin only
     else:
         text = "База данных пуста."
     await bot.send_message(message.from_user.id, text)
+
+def sql_insert_game_result(user_id, game_state: dict, win: bool):
+    win_lose = "Win" if win else "Lose"
+    game_cur.execute(
+        'INSERT INTO game (user_id, win_door, player_choice, open_door, final_choice, win_lose) VALUES (?, ?, ?, ?, ?, ?)',
+        (
+            user_id,
+            game_state['win_door'],
+            game_state['player_choice'],
+            game_state['open_door'],
+            game_state['final_choice'],
+            win_lose
+        )
+    )
+    game_base.commit()
 
 
 
