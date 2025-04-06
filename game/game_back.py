@@ -22,7 +22,6 @@ def open_door(game_state):
     game_state['open_door'] = opened
     return game_state
 
-
 def player_final_decision(game_state, switch: bool):
     if switch:
         remaining = [1, 2, 3]
@@ -32,7 +31,6 @@ def player_final_decision(game_state, switch: bool):
     else:
         game_state['final_choice'] = game_state['player_choice']
     return game_state
-
 
 def check_result(game_state):
     return game_state['final_choice'] == game_state['win_door']

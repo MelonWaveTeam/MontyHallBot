@@ -13,6 +13,7 @@ async def on_startup(_):
 from client_heandlers import fsm
 import client
 import admin
+from game import game_client_heandlers
 
 @dp.message_handler(commands=["start"])
 async def start(message: Message) -> None:
