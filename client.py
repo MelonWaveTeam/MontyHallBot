@@ -34,7 +34,7 @@ async def show_user_results(message: Message):
     await message.delete()
 
 #======= theory ======
-@dp.message_handler(commands=['show_id']) #TODO для получении админки запустите бота, введмте команду /show_id и вставьтее ее в create_bot.admin_list
+@dp.message_handler(commands=['show_id'])
 async def teory_client(message: Message):
     await bot.send_message(message.from_user.id, text=message.from_user.id)
     await message.delete()

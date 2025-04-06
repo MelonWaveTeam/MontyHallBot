@@ -55,7 +55,11 @@ async def sql_show_full_db(message: Message): #TODO admin only
     else:
         text = "База данных пуста."
     await bot.send_message(message.from_user.id, text)
+    base.commit()
 
+def clear_table():
+    cur.execute('DELETE FROM list')
+    base.commit()
 
 
 

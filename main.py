@@ -6,6 +6,7 @@ import sqldb as db
 from client_heandlers.client_keyboard import client_menu
 from game import game_sql
 #TODO ссылка на бот: https://t.me/MontyHallExplainer_bot
+#TODO для получении админки запустите бота, введмте команду /show_id и вставьтее ее в create_bot.admin_list
 
 async def on_startup(_):
     db.sql_start()

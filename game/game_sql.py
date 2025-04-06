@@ -79,6 +79,11 @@ def sql_insert_game_result(user_id, game_state: dict, win: bool):
     game_base.commit()
 
 
+def clear_table_game():
+    game_cur.execute('DELETE FROM game')
+    game_base.commit()
+    game_base.commit()
+
 
 
 
